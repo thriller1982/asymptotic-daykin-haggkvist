@@ -66,8 +66,7 @@ private lemma spread (A B C : Fin n → V) (w : Fin n → Fin n → Fin n → �
         rcases Sym2.mem_iff.mp hz with rfl | rfl
         · exact p.1
         · exact p.2
-    rw [sum_ite_eq, mem_filter, and_iff_right ht, hit]
-    rfl
+    simp only [sum_ite_eq, mem_filter, ht, true_and, hit] <;> rfl
 
 private lemma sum_fixed (P : Prop) [Decidable P] (f : Fin n → ℝ) :
     (∑ i, if P then f i else 0) = if P then ∑ i, f i else 0 := by
@@ -92,7 +91,9 @@ public theorem sharp : BKLOT.FracThresholdLE (3/4) := by
     simpa only [M, decide_eq_true_eq] using row_count H p (u i a) j (u j) (inj j) (label j) (onto j)
   have inc (i j b) : (∑ a, if M i j a b then 1 else 0 : ℕ) = degTo H p (u j b) i := by
     refine Eq.trans ?_ (row_count H p (u j b) i (u i) (inj i) (label i) (onto i))
-    exact sum_congr rfl fun a _ => by simp only [M, decide_eq_true_eq, adj_comm (u i a)]
+    exact sum_congr rfl fun a _ => by
+      simp only [M, decide_eq_true_eq]
+      exact if_congr (Iff.intro (fun h => h.symm) (fun h => h.symm)) rfl rfl
   have eqd (i a) : degTo H p (u i a) (i+1) = degTo H p (u i a) (i-1) := by
     simpa only [label] using bal (u i a)
   have low (i j : Fin 3) (hij : j ≠ i) (a) : 3*m ≤ 4 * ∑ b, (if M i j a b then 1 else 0 : ℕ) := by
@@ -136,14 +137,13 @@ public theorem sharp : BKLOT.FracThresholdLE (3/4) := by
   fin_cases i <;> fin_cases j <;> first | exact (neq rfl).elim | skip
   all_goals
     simp only [Fin.zero_eta, Fin.reduceFinMk, ma, mb, mc, ite_and, sum_fixed,
-      sum_ite_eq, mem_univ, if_true]
-    first
-      | simpa [M,hxy] using ab a b
-      | simpa [M,hxy] using bc a b
-      | simpa [M,hxy] using ca a b
-      | simpa [M,hxy.symm] using ab b a
-      | simpa [M,hxy.symm] using bc b a
-      | simpa [M,hxy.symm] using ca b a
+      sum_ite_eq, mem_univ, ite_true]
+  · exact (ab a b).trans (if_pos (decide_eq_true hxy))
+  · exact (ca b a).trans (if_pos (decide_eq_true hxy.symm))
+  · exact (ab b a).trans (if_pos (decide_eq_true hxy.symm))
+  · exact (bc a b).trans (if_pos (decide_eq_true hxy))
+  · exact (ca a b).trans (if_pos (decide_eq_true hxy))
+  · exact (bc b a).trans (if_pos (decide_eq_true hxy.symm))
 
 end Daykin
 

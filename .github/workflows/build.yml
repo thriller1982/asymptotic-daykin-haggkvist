@@ -30,11 +30,12 @@ jobs:
       - name: Check endpoint adapter
         run: |
           set -o pipefail
-          lake build Bridge 2>&1 | tee port.log
+          lake build Bridge Challenge 2>&1 | tee port.log
       - uses: actions/cache/save@v4
         if: always() && !cancelled()
         with:
           path: .lake/build
           key: port-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+
 
 
