@@ -4,6 +4,8 @@ For every fixed ε > 0 and all sufficiently large n, a partial Latin square of
 order n with at most (1/4 − ε)n entries per row, column and symbol extends
 to a Latin square. No claim is made at equality.
 
+[Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25702999) · [Verification report](https://github.com/thriller1982/asymptotic-daykin-haggkvist/releases/tag/v1.0.0)
+
 ## Proof structure
 
 1. [Endpoint.lean](Endpoint.lean) supplies fractional weights at minimum
@@ -35,6 +37,10 @@ python3 check.py audit.log
 
 [Challenge.lean](Challenge.lean) has two intentional statement placeholders
 and imports only Mathlib. The proof does not import the challenge.
+
+## Acknowledgements
+
+I thank Ben Barber, Daniela Kühn, Allan Lo, Deryk Osthus and Amelia Taylor (BKLOT) for the transfer theorem and the reduction to partial Latin square completion. I thank Juan Pablo Traverso Gianini for formalizing the tripartite transfer and the Latin square reduction in Lean.
 
 ## Provenance and licenses
 
