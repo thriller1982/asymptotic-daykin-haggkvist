@@ -1,0 +1,82 @@
+version: "v0.4"
+project:
+  name: "The asymptotic Daykin–Häggkvist conjecture"
+  description: >-
+    For each fixed ε > 0 and all sufficiently large n, every partial Latin square
+    of order n with at most (1/4 − ε)n entries in each row, in each column and of
+    each symbol has a completion. The intermediate result gives a triangle decomposition
+    of every triangle-divisible balanced tripartite graph of sufficiently large part
+    size n with minimum partite degree at least (3/4 + ε)n.
+  authors: ["Qingyong Liu"]
+  responsible_maintainers: ["Qingyong Liu"]
+  license: "Apache-2.0 AND CC-BY-4.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05B15"]
+sources:
+  - title: "Fractional triangle decompositions of balanced tripartite graphs"
+    authors: ["Qingyong Liu"]
+    id: "10.5281/zenodo.25649775"
+    type: "preprint"
+    location: "https://doi.org/10.5281/zenodo.25649775"
+    relationship: "formalizes"
+    note: "Page 1, Integral decompositions and Latin squares."
+    license: "CC-BY-4.0"
+  - title: "Clique decompositions of multipartite graphs and completion of Latin squares"
+    authors: ["Ben Barber", "Daniela Kühn", "Allan Lo", "Deryk Osthus", "Amelia Taylor"]
+    id: "arXiv:1603.01043"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1603.01043"
+    relationship: "background"
+    note: "Corollaries 1.6 and 3.2 for triangles, via Traverso Gianini’s formalization."
+    author_endorsement: "none"
+    license: "unknown"
+related_formalizations:
+  - id: "https://github.com/thriller1982/fractional-tripartite-triangles/tree/143abeeaf404d648f5042873fc60a5ff00c09ccd"
+    relationship: "builds-on"
+    note: "Endpoint.lean and Tripartite/ contain Liu’s fractional proof."
+  - id: "https://github.com/jtraverso/triangle-decompositions-tripartite/tree/fd5c713e00cc03454878cdfc3acd8a7c9b0c19de"
+    relationship: "builds-on"
+    note: "Transfer proof by Juan Pablo Traverso Gianini, ported to Lean 4.37.0. See README.md for attribution and modifications."
+status:
+  scope: >-
+    Positive slack in both conclusions. No claim about completion at equality.
+    Challenge.lean has two intentional placeholders and is outside the proof imports.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.37.0, Mathlib and GitHub Actions."
+      cost:
+        wall_time: "Not tracked."
+        spend_usd: "Not tracked."
+        hardware: "GitHub-hosted Linux runners."
+      prompting_notes: "Connect the fractional endpoint with the existing transfer in Lean."
+  spend_usd: "Not tracked."
+  notes: "Codex developed the integration. The upstream projects document their separate AI contributions."
+fidelity:
+  divergences: >-
+    The two corollaries use the same asymptotic quantifiers as the source.
+    Traverso Gianini’s transfer formalization replaces the regularity argument in Section 8.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "No claim of independent editorial review."
+alignment:
+  namespace: "Daykin"
+  statements:
+    - source: "Integral decompositions and Latin squares, triangle decomposition"
+      lean: "Daykin.integral"
+      module: "Solution"
+      status: "proved"
+      note: "Threshold 3/4 with positive slack."
+    - source: "Integral decompositions and Latin squares, completion"
+      lean: "Daykin.asymptotic_daykin_haggkvist"
+      module: "Solution"
+      status: "proved"
+      note: "The same ε bounds usage in rows, columns and symbols."
+acknowledgements: "Juan Pablo Traverso Gianini for the Lean transfer and Latin square proofs, and the Lean, Mathlib and Palomar contributors."

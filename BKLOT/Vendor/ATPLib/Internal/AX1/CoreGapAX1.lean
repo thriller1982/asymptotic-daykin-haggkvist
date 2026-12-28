@@ -5,6 +5,7 @@ Authors: Juan Pablo Traverso Gianini
 -/
 
 module
+-- Lean 4.37 port: direct nonemptiness proof and Sym2 induction case.
 
 /-
 # Nibble — the AX1 packing gap: the low-degree core reduction and the residual `CoreGapResidual`
@@ -927,7 +928,7 @@ theorem lp_strong_duality (inc : O → Finset C) :
     apply Real.sSup_nonneg
     rintro x ⟨w, hw, rfl⟩
     exact Finset.sum_nonneg fun o _ => hw.1 o
-  · have hinc : ∀ o, (inc o).Nonempty := fun o => by simp_all [Finset.nonempty_iff_ne_empty]
+  · have hinc : ∀ o, (inc o).Nonempty := fun o => Finset.ne_empty_iff_nonempty.mp (fun h => hempty ⟨o,h⟩)
     by_contra h
     push Not at h
     -- h : packOpt inc < coverOpt inc
@@ -1206,7 +1207,7 @@ private theorem edge_toFinset_card (e : Edg G) : #(Sym2.toFinset e.val) = 2 := b
     have hmem := e.property
     generalize hv : e.val = x
     induction x using Sym2.ind with
-    | h a b =>
+    | _ a b =>
       have hab : s(a, b) ∈ G.edgeFinset := by rwa [hv] at hmem
       have hne : a ≠ b := by
         intro heq

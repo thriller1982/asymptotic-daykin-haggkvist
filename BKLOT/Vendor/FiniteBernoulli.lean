@@ -5,12 +5,8 @@ Authors: Juan Pablo Traverso Gianini
 -/
 module
 
-public import Mathlib.Algebra.Order.Ring.Star
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.RCLike.Basic
-public import Mathlib.Data.Real.StarOrdered
-public import Mathlib.Tactic.Bound
-public import Mathlib.Tactic.Positivity
+-- Lean 4.37 port: replace the retired Real.StarOrdered import.
+public import Mathlib
 
 /-!
 # A self-contained finite Bernoulli probability space, with a Chernoff–Hoeffding bound.

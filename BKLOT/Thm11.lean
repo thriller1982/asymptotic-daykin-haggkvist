@@ -16,15 +16,14 @@ public import BKLOT.Cor75Exists
 
 If `δ̂*_{K₃} ≤ δ` and `3/4 ≤ δ`, then for every `ε > 0` every large `K₃`-divisible tripartite
 graph with parts of size `n` and minimum partite degree at least `(δ + ε) n` has a triangle
-decomposition (`BKLOT.cor16_of_fracThresholdLE`). With the bound of Allsop, Bowtell, Lesgourgues
-and Petrova this gives the unconditional `BKLOT.cor16_ablp` with `δ = 0.769 - 1/20000`.
+decomposition (`BKLOT.cor16_of_fracThresholdLE`).
 
 The proof follows §11: a partition sequence with reserves (Corollary 7.5), absorbers for every
 balanced edge set inside the parts of the last level (Lemma 6.6), the iteration of Lemma 11.1
 along the partition sequence (Lemma 11.2), and absorption of what is left.
 
 The hypothesis `3/4 ≤ δ` is implied by `δ̂*_{K₃} ≤ δ` (it is known that `δ̂*_{K₃} ≥ 3/4`), but
-this lower bound is not formalized here; it holds for the unconditional bound.
+this lower bound is not formalized here..
 -/
 
 @[expose] public section

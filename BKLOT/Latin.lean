@@ -21,9 +21,7 @@ from `K_{n,n,n}` by deleting the triangle `{r, c, s}` of every filled cell `(r, 
 (`LatinGraph.graph`). It is `K₃`-divisible, and its minimum partite degree is `n` minus the largest
 usage. A triangle decomposition of it fills every empty cell, and the result is a Latin square
 completing `L` (`latinCompletable_of_cor16`). With Corollary 1.6 this gives the completion of partial
-Latin squares with usage at most `(1 - δ - ε) n` above the fractional threshold `δ ≥ 3/4`, and with
-the bound of Allsop, Bowtell, Lesgourgues and Petrova the unconditional completion for usage at most
-`(0.231 + 1/20000 - ε) n` (`latinCompletable_ablp`).
+Latin squares with usage at most `(1 - δ - ε) n` above the fractional threshold `δ ≥ 3/4`.
 -/
 
 @[expose] public section

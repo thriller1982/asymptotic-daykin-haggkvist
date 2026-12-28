@@ -1,6 +1,6 @@
 name = "daykin"
 version = "0.1.0"
-defaultTargets = ["Endpoint", "BKLOT"]
+defaultTargets = ["Challenge", "Solution"]
 requiresModuleSystem = true
 
 [[require]]
