@@ -27,13 +27,14 @@ jobs:
           path: .lake/build
           key: port-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
           restore-keys: port-${{ hashFiles('lake-manifest.json') }}-
-      - name: Build transfer and endpoint
+      - name: Check endpoint adapter
         run: |
           set -o pipefail
-          lake build Endpoint BKLOT.Latin 2>&1 | tee port.log
+          lake build Bridge 2>&1 | tee port.log
       - uses: actions/cache/save@v4
         if: always() && !cancelled()
         with:
           path: .lake/build
           key: port-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+
 
