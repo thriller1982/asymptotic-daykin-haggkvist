@@ -5,6 +5,8 @@ Authors: Juan Pablo Traverso Gianini
 -/
 
 module
+-- Lean 4.37 port: the degree sum theorem needs an explicit import.
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-
 # Nibble — the near-regular *family* form of the AX1 structural residual

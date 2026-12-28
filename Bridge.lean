@@ -14,6 +14,7 @@ namespace Daykin
 variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
   [DecidableRel G.Adj] (part : V → Fin 3) {n : ℕ}
 
+omit [DecidableEq V] in
 private lemma row_count (v : V) (i : Fin 3) (u : Fin n → V)
     (inj : Function.Injective u) (hi : ∀ a, part (u a) = i)
     (onto : ∀ x, part x = i → ∃ a, u a = x) :
@@ -66,7 +67,8 @@ private lemma spread (A B C : Fin n → V) (w : Fin n → Fin n → Fin n → �
         rcases Sym2.mem_iff.mp hz with rfl | rfl
         · exact p.1
         · exact p.2
-    simp only [sum_ite_eq, mem_filter, ht, true_and, hit] <;> rfl
+    simp only [sum_ite_eq, mem_filter, ht, true_and, hit]
+    rfl
 
 private lemma sum_fixed (P : Prop) [Decidable P] (f : Fin n → ℝ) :
     (∑ i, if P then f i else 0) = if P then ∑ i, f i else 0 := by
@@ -138,12 +140,11 @@ public theorem sharp : BKLOT.FracThresholdLE (3/4) := by
   all_goals
     simp only [Fin.zero_eta, Fin.reduceFinMk, ma, mb, mc, ite_and, sum_fixed,
       sum_ite_eq, mem_univ, ite_true]
-  · exact (ab a b).trans (if_pos (decide_eq_true hxy))
-  · exact (ca b a).trans (if_pos (decide_eq_true hxy.symm))
-  · exact (ab b a).trans (if_pos (decide_eq_true hxy.symm))
-  · exact (bc a b).trans (if_pos (decide_eq_true hxy))
-  · exact (ca a b).trans (if_pos (decide_eq_true hxy))
-  · exact (bc b a).trans (if_pos (decide_eq_true hxy.symm))
+  · exact (ab a b).trans (ite_eq_left (decide_eq_true hxy))
+  · exact (ca b a).trans (ite_eq_left (decide_eq_true hxy.symm))
+  · exact (ab b a).trans (ite_eq_left (decide_eq_true hxy.symm))
+  · exact (bc a b).trans (ite_eq_left (decide_eq_true hxy))
+  · exact (ca a b).trans (ite_eq_left (decide_eq_true hxy))
+  · exact (bc b a).trans (ite_eq_left (decide_eq_true hxy.symm))
 
 end Daykin
-

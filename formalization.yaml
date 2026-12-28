@@ -9,7 +9,7 @@ project:
     size n with minimum partite degree at least (3/4 + ε)n.
   authors: ["Qingyong Liu"]
   responsible_maintainers: ["Qingyong Liu"]
-  license: "Apache-2.0 AND CC-BY-4.0"
+  license: "Apache-2.0"
 classification:
   arxiv: ["math.CO"]
   msc2020: ["05C70", "05B15"]
@@ -34,7 +34,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/thriller1982/fractional-tripartite-triangles/tree/143abeeaf404d648f5042873fc60a5ff00c09ccd"
     relationship: "builds-on"
-    note: "Endpoint.lean and Tripartite/ contain Liu’s fractional proof."
+    note: "Endpoint.lean and Tripartite/ contain Liu’s fractional proof under CC-BY-4.0 (LICENSE-Liu)."
   - id: "https://github.com/jtraverso/triangle-decompositions-tripartite/tree/fd5c713e00cc03454878cdfc3acd8a7c9b0c19de"
     relationship: "builds-on"
     note: "Transfer proof by Juan Pablo Traverso Gianini, ported to Lean 4.37.0. See README.md for attribution and modifications."
