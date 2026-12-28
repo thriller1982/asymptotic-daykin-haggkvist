@@ -1,0 +1,39 @@
+name: Lean
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Lean and fetch Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "false"
+      - uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: port-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: port-${{ hashFiles('lake-manifest.json') }}-
+      - name: Build transfer and endpoint
+        run: |
+          set -o pipefail
+          lake build Endpoint BKLOT.Latin 2>&1 | tee port.log
+      - uses: actions/cache/save@v4
+        if: always() && !cancelled()
+        with:
+          path: .lake/build
+          key: port-${{ hashFiles('lake-manifest.json') }}-${{ github.sha }}
+
